@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Strategy Simulator | Business Tools by Prof Zaid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .education-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+        }
+
+        .education-box h2 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .education-box p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .calculator-section {
+            background: #f8f9fa;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .calculator-section h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-hint {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            padding: 35px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #667eea;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-section h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .strategy-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid #667eea;
+        }
+
+        .strategy-card.best {
+            border-top-color: #28a745;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(40, 167, 69, 0.02));
+        }
+
+        .strategy-card h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .strategy-card .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .metric-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .insights-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .insights-box h3 {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .insights-box p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+        }
+
+        .back-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tips-section {
+            margin-top: 30px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .tips-section h3 {
+            color: #856404;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .tips-section ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .tips-section li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Pricing Strategy Simulator</h1>
+            <p>Explore different pricing models and their impact on revenue</p>
+        </div>
+
+        <div class="content">
+            <div class="education-box">
+                <h2>💡 The Art and Science of Pricing</h2>
+                <p><strong>Pricing is one of your most powerful profit levers.</strong> A small change in price can dramatically impact your bottom line—often more than cutting costs or increasing volume. Yet many businesses set prices based on guesswork or just matching competitors.</p>
+                <p><strong>Pricing strategies work differently:</strong> Cost-plus ensures profitability, value-based maximizes what customers will pay, competitive pricing maintains market position, and psychological pricing influences perception.</p>
+                <p><strong>Price elasticity matters:</strong> Some products are price-sensitive (customers flee if you raise prices), while others are inelastic (customers buy regardless). Understanding your product's elasticity is critical to choosing the right strategy.</p>
+            </div>
+
+            <div class="calculator-section">
+                <h2>Simulate Pricing Scenarios</h2>
+
+                <div class="input-group">
+                    <label for="costPerUnit">Cost Per Unit ($)</label>
+                    <input type="number" id="costPerUnit" placeholder="25" step="0.01" min="0">
+                    <div class="input-hint">What it costs you to produce or acquire one unit</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="currentPrice">Current/Base Price ($)</label>
+                    <input type="number" id="currentPrice" placeholder="50" step="0.01" min="0">
+                    <div class="input-hint">Your current selling price (or competitor's price)</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="monthlySales">Expected Monthly Unit Sales</label>
+                    <input type="number" id="monthlySales" placeholder="1000" step="1" min="0">
+                    <div class="input-hint">How many units you expect to sell at current price</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="priceElasticity">Price Elasticity</label>
+                    <select id="priceElasticity">
+                        <option value="high">High (Luxury/discretionary items)</option>
+                        <option value="moderate" selected>Moderate (Standard products)</option>
+                        <option value="low">Low (Necessities/unique products)</option>
+                    </select>
+                    <div class="input-hint">How sensitive are customers to price changes?</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="perceivedValue">Perceived Customer Value ($)</label>
+                    <input type="number" id="perceivedValue" placeholder="80" step="0.01" min="0">
+                    <div class="input-hint">What customers believe your product is worth</div>
+                </div>
+
+                <button class="calculate-btn" onclick="simulatePricing()">Compare Pricing Strategies</button>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <h2>📊 Pricing Strategy Comparison</h2>
+
+                <div class="comparison-grid" id="comparisonGrid"></div>
+
+                <div class="insights-box" id="insightsBox"></div>
+            </div>
+
+            <div class="tips-section">
+                <h3>💡 Pro Tips for Pricing Strategy</h3>
+                <ul>
+                    <li><strong>Test before committing:</strong> A/B test prices with different customer segments</li>
+                    <li><strong>Anchor high:</strong> Show premium options first to make mid-tier prices seem reasonable</li>
+                    <li><strong>Use charm pricing:</strong> $49.99 feels significantly cheaper than $50.00</li>
+                    <li><strong>Bundle strategically:</strong> Combine high-margin with low-margin products</li>
+                    <li><strong>Avoid the middle:</strong> Offer good-better-best, not just two options</li>
+                    <li><strong>Review regularly:</strong> Costs and market conditions change—adjust accordingly</li>
+                    <li><strong>Don't compete on price alone:</strong> Race to the bottom benefits nobody</li>
+                </ul>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        function simulatePricing() {
+            const costPerUnit = parseFloat(document.getElementById('costPerUnit').value);
+            const currentPrice = parseFloat(document.getElementById('currentPrice').value);
+            const monthlySales = parseInt(document.getElementById('monthlySales').value);
+            const elasticity = document.getElementById('priceElasticity').value;
+            const perceivedValue = parseFloat(document.getElementById('perceivedValue').value);
+
+            if (isNaN(costPerUnit) || isNaN(currentPrice) || isNaN(monthlySales) || isNaN(perceivedValue)) {
+                alert('Please fill in all fields with valid numbers.');
+                return;
+            }
+
+            if (costPerUnit <= 0 || currentPrice <= 0 || monthlySales <= 0 || perceivedValue <= 0) {
+                alert('Please enter positive numbers for all fields.');
+                return;
+            }
+
+            const elasticityFactors = {
+                high: 0.25,
+                moderate: 0.15,
+                low: 0.08
+            };
+            const elasticityFactor = elasticityFactors[elasticity];
+
+            const strategies = [];
+
+            // 1. Cost-Plus Pricing (50% markup)
+            const costPlusPrice = costPerUnit * 1.5;
+            const costPlusSales = calculateDemand(currentPrice, costPlusPrice, monthlySales, elasticityFactor);
+            strategies.push({
+                name: 'Cost-Plus (50% markup)',
+                price: costPlusPrice,
+                sales: costPlusSales,
+                revenue: costPlusPrice * costPlusSales,
+                profit: (costPlusPrice - costPerUnit) * costPlusSales,
+                margin: ((costPlusPrice - costPerUnit) / costPlusPrice * 100),
+                description: 'Safe approach ensuring consistent margins'
+            });
+
+            // 2. Value-Based Pricing (80% of perceived value)
+            const valuePrice = perceivedValue * 0.8;
+            const valueSales = calculateDemand(currentPrice, valuePrice, monthlySales, elasticityFactor);
+            strategies.push({
+                name: 'Value-Based (80% perceived)',
+                price: valuePrice,
+                sales: valueSales,
+                revenue: valuePrice * valueSales,
+                profit: (valuePrice - costPerUnit) * valueSales,
+                margin: ((valuePrice - costPerUnit) / valuePrice * 100),
+                description: 'Captures what customers are willing to pay'
+            });
+
+            // 3. Competitive Pricing (match current)
+            strategies.push({
+                name: 'Competitive (Market rate)',
+                price: currentPrice,
+                sales: monthlySales,
+                revenue: currentPrice * monthlySales,
+                profit: (currentPrice - costPerUnit) * monthlySales,
+                margin: ((currentPrice - costPerUnit) / currentPrice * 100),
+                description: 'Matches market and maintains volume'
+            });
+
+            // 4. Penetration Pricing (10% below market)
+            const penetrationPrice = currentPrice * 0.9;
+            const penetrationSales = calculateDemand(currentPrice, penetrationPrice, monthlySales, elasticityFactor);
+            strategies.push({
+                name: 'Penetration (-10% discount)',
+                price: penetrationPrice,
+                sales: penetrationSales,
+                revenue: penetrationPrice * penetrationSales,
+                profit: (penetrationPrice - costPerUnit) * penetrationSales,
+                margin: ((penetrationPrice - costPerUnit) / penetrationPrice * 100),
+                description: 'Gains market share through lower prices'
+            });
+
+            // 5. Premium Pricing (20% above market)
+            const premiumPrice = currentPrice * 1.2;
+            const premiumSales = calculateDemand(currentPrice, premiumPrice, monthlySales, elasticityFactor);
+            strategies.push({
+                name: 'Premium (+20% markup)',
+                price: premiumPrice,
+                sales: premiumSales,
+                revenue: premiumPrice * premiumSales,
+                profit: (premiumPrice - costPerUnit) * premiumSales,
+                margin: ((premiumPrice - costPerUnit) / premiumPrice * 100),
+                description: 'Positions as high-quality, exclusive option'
+            });
+
+            displayComparison(strategies, costPerUnit);
+        }
+
+        function calculateDemand(basePrice, newPrice, baseSales, elasticityFactor) {
+            const priceChange = (newPrice - basePrice) / basePrice;
+            const demandChange = -priceChange * elasticityFactor;
+            return Math.round(baseSales * (1 + demandChange));
+        }
+
+        function displayComparison(strategies, costPerUnit) {
+            strategies.sort((a, b) => b.profit - a.profit);
+            
+            const grid = document.getElementById('comparisonGrid');
+            grid.innerHTML = '';
+
+            strategies.forEach((strategy, index) => {
+                const card = document.createElement('div');
+                card.className = 'strategy-card' + (index === 0 ? ' best' : '');
+                
+                card.innerHTML = `
+                    ${index === 0 ? '<span class="badge">Best Profit</span>' : ''}
+                    <h3>${strategy.name}</h3>
+                    <div class="metric-row">
+                        <span class="metric-label">Price</span>
+                        <span class="metric-value">$${strategy.price.toFixed(2)}</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Units Sold</span>
+                        <span class="metric-value">${strategy.sales.toLocaleString()}</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Revenue</span>
+                        <span class="metric-value">$${strategy.revenue.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Monthly Profit</span>
+                        <span class="metric-value" style="color: #28a745; font-size: 1.1em;">$${strategy.profit.toLocaleString(undefined, {maximumFractionDigits: 0})}</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Profit Margin</span>
+                        <span class="metric-value">${strategy.margin.toFixed(1)}%</span>
+                    </div>
+                    <p style="margin-top: 15px; color: #666; font-size: 0.9em; font-style: italic;">${strategy.description}</p>
+                `;
+                
+                grid.appendChild(card);
+            });
+
+            const bestStrategy = strategies[0];
+            const worstStrategy = strategies[strategies.length - 1];
+            const profitDiff = bestStrategy.profit - worstStrategy.profit;
+            const percentDiff = (profitDiff / worstStrategy.profit * 100);
+
+            const insights = document.getElementById('insightsBox');
+            insights.innerHTML = `
+                <h3>💡 Strategic Insights</h3>
+                <p><strong>Recommended Strategy:</strong> The <strong>${bestStrategy.name}</strong> strategy maximizes your monthly profit at <strong>$${bestStrategy.profit.toLocaleString(undefined, {maximumFractionDigits: 0})}</strong>.</p>
+                <p><strong>Impact of Strategy Choice:</strong> Choosing the best strategy over the worst increases profit by <strong>$${profitDiff.toLocaleString(undefined, {maximumFractionDigits: 0})}</strong> per month (${percentDiff.toFixed(0)}% more). Over a year, that's an extra <strong>$${(profitDiff * 12).toLocaleString(undefined, {maximumFractionDigits: 0})}</strong>.</p>
+                <p><strong>Key Consideration:</strong> ${bestStrategy.price > costPerUnit * 2 ? 'Your high perceived value allows premium pricing—leverage your differentiation!' : 'Focus on volume and operational efficiency at this price point.'}</p>
+                <p><strong>Next Steps:</strong> Test your top strategy with a small customer segment before full rollout. Monitor competitor reactions and customer feedback closely.</p>
+            `;
+
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        simulatePricing();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
